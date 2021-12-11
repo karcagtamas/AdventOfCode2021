@@ -27,8 +27,19 @@ fun main() {
     println(sub.depth)
     println(sub.horizontal)
     println(sub.result())
+
+    // Day 3
+    val subDiag = SubmarineDiagnostic(getFileRows("/day3.txt"))
+    subDiag.calculateConsumption()
+    subDiag.calculateLifeSupport()
+    println(subDiag.resultConsumption())
+    println(subDiag.resultLifeSupport())
 }
 
 fun getFile(path: String): String {
    return object {}.javaClass.getResource(path).readText()
+}
+
+fun getFileRows(path: String): List<String> {
+    return getFile(path).split("\r\n")
 }
