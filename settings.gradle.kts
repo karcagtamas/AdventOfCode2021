@@ -1,3 +1,3 @@
 
-rootProject.name = "untitled"
+rootProject.name = "adventofcode2021"
 
