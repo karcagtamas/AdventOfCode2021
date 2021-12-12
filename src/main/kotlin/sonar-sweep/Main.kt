@@ -1,5 +1,9 @@
 package `sonar-sweep`
 
+import bingo.Bingo
+import bingo.BingoTable
+import bingo.BingoTableValue
+
 fun main() {
     // Day 1
     val day1 = getFile("/day1.txt")
@@ -34,6 +38,32 @@ fun main() {
     subDiag.calculateLifeSupport()
     println(subDiag.resultConsumption())
     println(subDiag.resultLifeSupport())
+
+    // Day 4
+    val day4 = getFileRows("/day4.txt")
+    val numberOrder = day4[0].split(",").mapNotNull { it.toIntOrNull() }
+    val bingo = Bingo(numberOrder)
+
+    var index = 2
+
+    while (index < day4.size) {
+        val rows = arrayListOf<Array<BingoTableValue>>()
+        for (row in index until index+5) {
+            val nums: Array<BingoTableValue> = day4[row].split(" ")
+                .mapNotNull { it.toIntOrNull() }
+                .map { BingoTableValue(it) }
+                .toTypedArray()
+            rows.add(nums)
+        }
+
+        val table = BingoTable(rows.toTypedArray())
+        bingo.addTable(table)
+
+        index += 6
+    }
+
+    // println(bingo.determine())
+    println(bingo.determineLast())
 }
 
 fun getFile(path: String): String {
